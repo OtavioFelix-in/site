@@ -1,70 +1,143 @@
 /* Painel com as duas portas: dev (claro) à esquerda e carreira (escuro) à direita.
-   Cada metade usa as cores do site para onde leva. No celular, as duas empilham. */
+   Cada metade usa as cores do site para onde leva; a metade sob o mouse cresce.
+   No celular, as duas empilham. */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; background: #15110d; }
 
-.painel { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; position: relative; }
+.painel {
+  --corte: 50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: grid-template-columns 0.6s cubic-bezier(.2,.7,.2,1);
+}
+/* a porta sob o mouse (ou com o foco do teclado) ganha mais espaço */
+.painel:has(.porta-dev:hover, .porta-dev:focus-visible) { grid-template-columns: 1.4fr 1fr; --corte: 58.3%; }
+.painel:has(.porta-carreira:hover, .porta-carreira:focus-visible) { grid-template-columns: 1fr 1.4fr; --corte: 41.7%; }
 
 .porta {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 48px 24px;
+  gap: 18px;
+  padding: 48px 24px 96px;
   text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+  animation: entrar 0.9s cubic-bezier(.2,.7,.2,1) both;
+}
+.porta-carreira { animation-delay: 0.12s; }
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.porta-rotulo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 .porta-nome {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-size: clamp(3rem, 8vw, 6.4rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
-.porta-seta { font-size: clamp(1.4rem, 3vw, 2.2rem); transition: transform 0.25s ease; }
-.porta:hover .porta-seta, .porta:focus-visible .porta-seta { transform: translate(6px, -6px); }
-.porta:focus-visible { outline: 3px solid currentColor; outline-offset: -12px; }
+.porta-seta {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), background-color 0.25s ease, color 0.25s ease;
+}
+.porta:hover .porta-seta, .porta:focus-visible .porta-seta { transform: translate(6px, -6px) scale(1.08); }
+.porta:focus-visible { outline: 3px solid currentColor; outline-offset: -14px; }
 
-.porta-dev { background: #ffffff; color: #1c1712; }
-.porta-dev .porta-seta { color: #9a5b28; }
-.porta-dev:hover { background: #faf8f5; }
+/* Dev: papel quadriculado discreto e um brilho quente no canto */
+.porta-dev {
+  color: #1c1712;
+  background:
+    radial-gradient(700px 520px at 12% 8%, rgba(154, 91, 40, 0.11), transparent 70%),
+    linear-gradient(rgba(154, 91, 40, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(154, 91, 40, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    #ffffff;
+}
+.porta-dev .porta-rotulo, .porta-dev .porta-seta { color: #9a5b28; }
+.porta-dev:hover .porta-seta { background: #9a5b28; color: #ffffff; }
 
-.porta-carreira { background: #15110d; color: #f4ede3; }
-.porta-carreira .porta-seta { color: #e0a36a; }
-.porta-carreira:hover { background: #1d1813; }
+/* Carreira: brilho âmbar que vem de baixo, sobre o fundo escuro */
+.porta-carreira {
+  color: #f4ede3;
+  background:
+    radial-gradient(760px 560px at 88% 100%, rgba(224, 163, 106, 0.2), transparent 70%),
+    radial-gradient(520px 380px at 10% 0%, rgba(224, 163, 106, 0.07), transparent 70%),
+    #15110d;
+}
+.porta-carreira .porta-rotulo, .porta-carreira .porta-seta { color: #e0a36a; }
+.porta-carreira:hover .porta-seta { background: #e0a36a; color: #1a120a; }
 
-/* Assinatura OFS no meio, entre as duas metades */
+/* Assinatura OFS no corte entre as duas metades; acompanha o corte quando uma metade cresce */
 .painel-logo {
   position: absolute;
   top: 50%;
-  left: 50%;
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
+  left: var(--corte);
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: #f4ede3;
   color: #9a5b28;
-  box-shadow: 0 0 0 6px rgba(21, 17, 13, 0.08);
+  box-shadow: 0 0 0 7px rgba(244, 237, 227, 0.14), 0 14px 40px -10px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+  transition: left 0.6s cubic-bezier(.2,.7,.2,1);
+  animation: logo-entra 0.9s 0.25s cubic-bezier(.2,.7,.2,1) both;
 }
+@keyframes logo-entra { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
 .painel-logo span {
-  width: 44px;
-  height: 46px;
+  width: 50px;
+  height: 52px;
   background: currentColor;
   -webkit-mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
   mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
 }
 
+/* Nome embaixo: a cor se inverte sozinha ao passar do lado claro para o escuro */
+.painel-nome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 760px) {
-  .painel { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-  .porta { padding: 32px 24px; }
+  .painel, .painel:has(.porta-dev:hover), .painel:has(.porta-carreira:hover) { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; --corte: 50%; }
+  .painel-logo { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .painel-logo span { width: 40px; height: 42px; }
+  .porta { padding: 32px 24px; gap: 12px; }
+  .porta-seta { width: 44px; height: 44px; font-size: 1.2rem; }
+  .painel-nome { bottom: 14px; font-size: 0.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .porta, .porta-seta { transition: none; }
+  .painel, .painel-logo, .porta, .porta-seta { transition: none; animation: none; }
 }
