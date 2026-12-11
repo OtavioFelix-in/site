@@ -1,0 +1,70 @@
+/* Painel com as duas portas: dev (claro) à esquerda e carreira (escuro) à direita.
+   Cada metade usa as cores do site para onde leva. No celular, as duas empilham. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.painel { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; position: relative; }
+
+.porta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 24px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.porta-nome {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.porta-seta { font-size: clamp(1.4rem, 3vw, 2.2rem); transition: transform 0.25s ease; }
+.porta:hover .porta-seta, .porta:focus-visible .porta-seta { transform: translate(6px, -6px); }
+.porta:focus-visible { outline: 3px solid currentColor; outline-offset: -12px; }
+
+.porta-dev { background: #ffffff; color: #1c1712; }
+.porta-dev .porta-seta { color: #9a5b28; }
+.porta-dev:hover { background: #faf8f5; }
+
+.porta-carreira { background: #15110d; color: #f4ede3; }
+.porta-carreira .porta-seta { color: #e0a36a; }
+.porta-carreira:hover { background: #1d1813; }
+
+/* Assinatura OFS no meio, entre as duas metades */
+.painel-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4ede3;
+  color: #9a5b28;
+  box-shadow: 0 0 0 6px rgba(21, 17, 13, 0.08);
+  pointer-events: none;
+}
+.painel-logo span {
+  width: 44px;
+  height: 46px;
+  background: currentColor;
+  -webkit-mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
+  mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
+}
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .painel { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .porta { padding: 32px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porta, .porta-seta { transition: none; }
+}
