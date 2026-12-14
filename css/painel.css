@@ -47,6 +47,16 @@ body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -we
   letter-spacing: -0.025em;
   line-height: 1;
 }
+/* Uma linha curta que diz o que tem do outro lado */
+.porta-linha {
+  max-width: 26ch;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.porta-dev .porta-linha { color: #55493c; }
+.porta-carreira .porta-linha { color: #c3b6a6; }
+
 .porta-seta {
   display: grid;
   place-items: center;
@@ -133,7 +143,8 @@ body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -we
   .painel, .painel:has(.porta-dev:hover), .painel:has(.porta-carreira:hover) { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; --corte: 50%; }
   .painel-logo { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
   .painel-logo span { width: 40px; height: 42px; }
-  .porta { padding: 32px 24px; gap: 12px; }
+  .porta { padding: 32px 24px; gap: 10px; }
+  .porta-linha { font-size: 0.9rem; max-width: 30ch; }
   .porta-seta { width: 44px; height: 44px; font-size: 1.2rem; }
   .painel-nome { bottom: 14px; font-size: 0.72rem; }
 }
