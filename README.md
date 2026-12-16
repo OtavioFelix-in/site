@@ -12,4 +12,6 @@ e também cuida dos links antigos `otaviofelix-in.github.io/site/...` que estão
 
 Os destinos estão em `redirecionar.js`.
 
+O painel tem a própria imagem de prévia para quando o link é compartilhado (`assets/previa.jpg`), com as etiquetas Open Graph no `index.html`.
+
 Os sites de verdade: [dev](https://github.com/OtavioFelix-in/dev) (projetos) e [carreira](https://github.com/OtavioFelix-in/carreira).
