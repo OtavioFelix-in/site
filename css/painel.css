@@ -129,13 +129,33 @@ body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -we
   bottom: 28px;
   margin: 0;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 1.15rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
   mix-blend-mode: difference;
   pointer-events: none;
 }
+
+/* Botão PT/EN no canto de cima, sobre o lado escuro */
+.botao-idioma {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid #3a3128;
+  border-radius: 4px;
+  color: #c3b6a6;
+  font: 700 0.75rem 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.botao-idioma:hover, .botao-idioma:focus-visible { color: #e0a36a; border-color: #e0a36a; }
+.botao-idioma:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -146,7 +166,10 @@ body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; -we
   .porta { padding: 32px 24px; gap: 10px; }
   .porta-linha { font-size: 0.9rem; max-width: 30ch; }
   .porta-seta { width: 44px; height: 44px; font-size: 1.2rem; }
-  .painel-nome { bottom: 14px; font-size: 0.72rem; }
+  .painel-nome { bottom: 16px; font-size: 0.95rem; letter-spacing: 0.1em; }
+  /* no celular o canto de cima é o lado claro */
+  .botao-idioma { color: #55493c; border-color: #e4ddd3; }
+  .botao-idioma:hover, .botao-idioma:focus-visible { color: #9a5b28; border-color: #9a5b28; }
 }
 
 @media (prefers-reduced-motion: reduce) {

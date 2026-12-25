@@ -23,22 +23,24 @@
 <link rel="stylesheet" href="css/painel.css">
 </head>
 <body>
+<button id="botao-idioma" class="botao-idioma" type="button" aria-label="Switch to English">EN</button>
 <h1 class="so-leitor">Otávio Felix da Silva</h1>
 <main class="painel">
   <a class="porta porta-dev" href="https://otaviofelix-in.github.io/dev/">
-    <span class="porta-rotulo">Projetos</span>
+    <span class="porta-rotulo" data-en="Projects">Projetos</span>
     <span class="porta-nome">Dev</span>
-    <span class="porta-linha">Apps, sites que ensinam e ferramentas com IA</span>
+    <span class="porta-linha" data-en="Apps, sites that teach and AI tools">Apps, sites que ensinam e ferramentas com IA</span>
     <span class="porta-seta" aria-hidden="true">↗</span>
   </a>
   <a class="porta porta-carreira" href="https://otaviofelix-in.github.io/carreira/">
-    <span class="porta-rotulo">Trajetória</span>
-    <span class="porta-nome">Carreira</span>
-    <span class="porta-linha">Experiência, qualificações, eventos e currículo</span>
+    <span class="porta-rotulo" data-en="Background">Trajetória</span>
+    <span class="porta-nome" data-en="Career">Carreira</span>
+    <span class="porta-linha" data-en="Experience, qualifications, events and resume">Experiência, qualificações, eventos e currículo</span>
     <span class="porta-seta" aria-hidden="true">↗</span>
   </a>
   <div class="painel-logo" aria-hidden="true"><span></span></div>
   <p class="painel-nome" aria-hidden="true">Otávio Felix da Silva</p>
 </main>
+<script src="idioma.js"></script>
 </body>
 </html>
